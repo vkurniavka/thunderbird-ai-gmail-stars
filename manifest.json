@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "AI Gmail Stars",
+  "version": "1.0.0",
+  "description": "Intelligently identifies and stars important emails from Gmail using Claude AI",
+  "author": "Your Name",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "[email protected]",
+      "strict_min_version": "128.0"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "permissions": [
+    "messagesRead",
+    "messagesMove",
+    "accountsRead",
+    "storage"
+  ],
+
+  "background": {
+    "scripts": ["background/background.js"],
+    "type": "module"
+  },
+
+  "options_ui": {
+    "page": "config/options.html",
+    "open_in_tab": true
+  }
+}

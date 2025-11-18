@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Background circle with gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Main background circle -->
+  <circle cx="64" cy="64" r="58" fill="url(#bgGradient)" filter="url(#shadow)"/>
+
+  <!-- Inner white circle for contrast -->
+  <circle cx="64" cy="64" r="50" fill="none" stroke="white" stroke-width="1" opacity="0.3"/>
+
+  <!-- Star icon (golden) -->
+  <path d="M 64 28 L 72 52 L 97 52 L 77 67 L 85 91 L 64 76 L 43 91 L 51 67 L 31 52 L 56 52 Z"
+        fill="#FFD700" stroke="#FFA500" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- AI sparkle effects -->
+  <circle cx="86" cy="38" r="3" fill="white" opacity="0.9"/>
+  <circle cx="92" cy="46" r="2" fill="white" opacity="0.7"/>
+  <circle cx="42" cy="86" r="2.5" fill="white" opacity="0.8"/>
+  <circle cx="36" cy="78" r="2" fill="white" opacity="0.6"/>
+
+  <!-- Small AI brain/circuit pattern in top right -->
+  <g opacity="0.4" stroke="white" stroke-width="1.5" fill="none">
+    <circle cx="88" cy="56" r="3"/>
+    <circle cx="96" cy="62" r="2.5"/>
+    <line x1="88" y1="59" x2="94" y2="62"/>
+  </g>
+</svg>

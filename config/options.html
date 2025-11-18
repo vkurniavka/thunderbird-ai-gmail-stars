@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Gmail Stars - Settings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .help-text {
+      display: block;
+      margin-top: 5px;
+      color: #888;
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .checkbox-wrapper label {
+      margin-bottom: 0;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #45a049;
+    }
+
+    .btn-secondary {
+      background-color: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background-color: #d0d0d0;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .alert-info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .api-key-toggle {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #4CAF50;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .api-key-toggle:hover {
+      color: #45a049;
+    }
+
+    .stats {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 15px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .stat-item:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .stat-value {
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Gmail Stars</h1>
+    <p class="subtitle">Configure your intelligent email prioritization settings</p>
+
+    <div id="statusMessage" class="alert hidden"></div>
+
+    <!-- API Configuration Section -->
+    <div class="section">
+      <h2>API Configuration</h2>
+
+      <div class="form-group">
+        <label for="claudeApiKey">
+          Claude API Key
+          <span style="color: #e74c3c;">*</span>
+        </label>
+        <input type="password" id="claudeApiKey" placeholder="sk-ant-api03-...">
+        <span class="help-text">
+          Get your API key from <a href="https://console.anthropic.com/" target="_blank">Anthropic Console</a>
+        </span>
+        <span class="api-key-toggle" id="toggleApiKey">Show API Key</span>
+      </div>
+    </div>
+
+    <!-- Analysis Settings Section -->
+    <div class="section">
+      <h2>Analysis Settings</h2>
+
+      <div class="form-group">
+        <label for="confidenceThreshold">
+          Confidence Threshold: <span id="thresholdValue">90</span>%
+        </label>
+        <input type="range" id="confidenceThreshold" min="50" max="99" value="90" step="1" style="width: 100%;">
+        <span class="help-text">
+          Minimum confidence score to star an email (higher = more selective)
+        </span>
+      </div>
+
+      <div class="checkbox-wrapper">
+        <input type="checkbox" id="enableSenderCache" checked>
+        <label for="enableSenderCache">
+          Enable sender caching (reduces API calls by remembering known senders)
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="maxDailyApiCalls">
+          Max Daily API Calls
+        </label>
+        <input type="number" id="maxDailyApiCalls" min="10" max="10000" value="1000" step="10">
+        <span class="help-text">
+          Daily limit to control API costs
+        </span>
+      </div>
+    </div>
+
+    <!-- Monitoring Settings Section -->
+    <div class="section">
+      <h2>Monitoring Settings</h2>
+
+      <div class="form-group">
+        <label for="monitoredFolders">
+          Monitored Folders
+        </label>
+        <input type="text" id="monitoredFolders" value="inbox" placeholder="inbox, work, important">
+        <span class="help-text">
+          Comma-separated list of folder names to monitor (leave as "inbox" for default)
+        </span>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="section">
+      <h2>Statistics</h2>
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">Messages Analyzed Today:</span>
+          <span class="stat-value" id="messagesAnalyzed">-</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Messages Starred Today:</span>
+          <span class="stat-value" id="messagesStarred">-</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">API Calls Remaining:</span>
+          <span class="stat-value" id="apiCallsRemaining">-</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <button class="btn-primary" id="saveButton">Save Settings</button>
+      <button class="btn-secondary" id="resetButton">Reset to Defaults</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
